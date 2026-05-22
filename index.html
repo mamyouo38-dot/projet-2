@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsène Mamy — Édition №01 · Business Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald:        #0a5c47;
+      --emerald-lt:     #1f8d6c;
+      --emerald-glow:   #2dd4a5;
+      --emerald-deep:   #053e2f;
+
+      --gold:           #d4af6a;
+      --gold-lt:        #ecd4a1;
+      --gold-dk:        #a67f3a;
+      --gold-warm:      #c9a558;
+
+      --ink:            #0a0d0c;
+      --ink-2:          #0f1413;
+      --ink-3:          #141b19;
+      --ink-4:          #1a2320;
+      --line:           rgba(212, 175, 106, 0.10);
+      --line-bright:    rgba(212, 175, 106, 0.22);
+
+      --ivory:          #f5f1e8;
+      --ivory-dim:      #c9c4b5;
+      --ivory-mid:      #8b8779;
+      --ivory-low:      #4a4a44;
+
+      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+      --sans:  'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--ink);
+      color: var(--ivory);
+      overflow-x: hidden;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--emerald-lt), var(--gold-dk));
+      border-radius: 3px;
+    }
+    ::selection { background: var(--gold); color: var(--ink); }
+
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; }
+    .label {
+      font-family: var(--sans);
+      font-size: .65rem;
+      font-weight: 600;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(28px);} to { opacity:1; transform:none;} }
+    @keyframes fadeRight { from { opacity:0; transform:translateX(-30px);} to { opacity:1; transform:none;} }
+
+    .reveal { opacity:0; transform:translateY(30px); transition: opacity 1s cubic-bezier(.2,.7,.3,1), transform 1s cubic-bezier(.2,.7,.3,1); }
+    .reveal.visible { opacity:1; transform:none; }
+
+    .noise::after {
+      content:''; position:absolute; inset:0; z-index:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      pointer-events:none;
+    }
+
+    /* HEADER */
+    .mag-header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      background: rgba(10, 13, 12, .92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: .9rem 0;
+    }
+    .mag-header-inner {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 3rem;
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 2rem;
+    }
+    .mag-issue {
+      font-family: var(--serif); font-style: italic;
+      font-size: .9rem; color: var(--gold-lt);
+    }
+    .mag-issue span {
+      font-family: var(--sans); font-style: normal;
+      font-size: .6rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--ivory-low);
+      margin-left: .5rem;
+    }
+    .mag-logo {
+      font-family: var(--serif); font-weight: 600;
+      font-size: 1.1rem; color: var(--ivory);
+      letter-spacing: .12em; text-transform: uppercase;
+      text-align: center;
+    }
+    .mag-logo em { font-style: italic; color: var(--gold-lt); font-weight: 500; }
+    .mag-nav { display: flex; justify-content: flex-end; gap: 2rem; }
+    .mag-nav a {
+      font-size: .62rem; font-weight: 500; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--ivory-mid);
+      text-decoration: none; transition: color .3s; position: relative;
+    }
+    .mag-nav a::after {
+      content:''; position:absolute; bottom:-4px; left:0;
+      width:0; height:1px; background: var(--gold); transition: width .35s;
+    }
+    .mag-nav a:hover { color: var(--gold-lt); }
+    .mag-nav a:hover::after { width: 100%; }
+
+    /* HERO */
+    #hero {
+      position: relative; min-height: 100svh;
+      background: var(--ink); overflow: hidden;
+      padding-top: 4rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 100% 0%, rgba(45, 212, 165, .08) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 60% at 0% 100%, rgba(212, 175, 106, .06) 0%, transparent 60%),
+        var(--ink);
+    }
+    .hero-rule-top, .hero-rule-bot {
+      position: absolute; left: 3rem; right: 3rem; height: 1px;
+      background: var(--line-bright);
+    }
+    .hero-rule-top { top: 6rem; }
+    .hero-rule-bot { bottom: 4rem; }
+    .hero-issue-num {
+      position: absolute; top: 50%; right: -2rem;
+      transform: translateY(-50%);
+      font-family: var(--serif); font-style: italic;
+      font-size: clamp(20rem, 40vw, 38rem); font-weight: 400;
+      color: rgba(212, 175, 106, .035);
+      line-height: .8; letter-spacing: -.05em;
+      pointer-events: none; user-select: none; z-index: 0;
+    }
+    .hero-wrap {
+      position: relative; z-index: 2;
+      max-width: 1400px; margin: 0 auto;
+      padding: 7rem 3rem 4rem;
+      min-height: calc(100svh - 4rem);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .hero-left { animation: fadeRight 1.2s ease both .2s; position: relative; }
+    .hero-kicker { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+    .hero-kicker-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .hero-kicker-text {
+      font-size: .65rem; font-weight: 600; letter-spacing: .4em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-feature {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1rem; color: var(--emerald-glow);
+      margin-bottom: 1rem; letter-spacing: .02em;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(4.5rem, 11vw, 11rem);
+      font-weight: 500; line-height: .82;
+      letter-spacing: -.035em; color: var(--ivory); margin-bottom: 0;
+    }
+    .hero-title .l1 { display: block; }
+    .hero-title .l2 {
+      display: block; font-style: italic; font-weight: 400;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 60%, var(--gold-warm) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; padding-left: 2rem;
+    }
+    .hero-deck {
+      margin-top: 3rem; font-family: var(--serif);
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      font-style: italic; color: var(--ivory-dim);
+      line-height: 1.55; max-width: 38ch; font-weight: 400;
+    }
+    .hero-deck::before { content: '« '; color: var(--gold); font-size: 1.5em; line-height: 0; }
+    .hero-deck::after  { content: ' »'; color: var(--gold); font-size: 1.5em; line-height: 0; }
+    .hero-byline {
+      margin-top: 2.5rem; display: flex; align-items: center;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .hero-byline-block {
+      font-size: .68rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--ivory-mid); font-weight: 500;
+    }
+    .hero-byline-block strong {
+      display: block; color: var(--gold-lt); font-size: .75rem;
+      margin-bottom: .2rem; font-weight: 600;
+    }
+    .hero-byline-sep { width: 1px; height: 30px; background: var(--line-bright); }
+
+    .hero-right {
+      position: relative; animation: fadeUp 1.2s ease both .45s;
+      height: min(75svh, 720px);
+    }
+    .hero-visual {
+      position: absolute; inset: 0; display: grid;
+      grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 1rem;
+    }
+    .hero-photo-main {
+      grid-row: 1 / 3; grid-column: 2;
+      background: linear-gradient(135deg, var(--ink-3), var(--emerald-deep));
+      border-radius: 2px; position: relative; overflow: hidden;
+      min-height: 500px; box-shadow: 0 40px 80px rgba(0, 0, 0, .55);
+    }
+    .hero-photo-main::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 106, .12), transparent 60%);
+      z-index: 1;
+    }
+    .hero-photo-main img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: contrast(1.05) saturate(.92);
+    }
+    .hero-photo-main::after {
+      content: ''; position: absolute; top: 18px; left: 18px;
+      width: 40px; height: 40px;
+      border-top: 1.5px solid var(--gold);
+      border-left: 1.5px solid var(--gold);
+      opacity: .8; z-index: 3;
+    }
+    .hero-photo-corner-br {
+      position: absolute; bottom: 18px; right: 18px;
+      width: 40px; height: 40px;
+      border-bottom: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+      opacity: .8; z-index: 3;
+    }
+    .hero-card-stat {
+      grid-column: 1; grid-row: 1;
+      background: var(--ink-3);
+      border: 1px solid var(--line-bright);
+      padding: 1.5rem; display: flex; flex-direction: column;
+      justify-content: space-between; border-radius: 2px; position: relative;
+    }
+    .hero-card-stat .stat-mini-label {
+      font-size: .55rem; font-weight: 600; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-card-stat .stat-mini-num {
+      font-family: var(--serif); font-style: italic;
+      font-size: 4rem; font-weight: 500;
+      color: var(--ivory); line-height: 1; margin: 1rem 0;
+    }
+    .hero-card-stat .stat-mini-desc {
+      font-size: .72rem; color: var(--ivory-mid); line-height: 1.5;
+    }
+    .hero-card-meta {
+      grid-column: 1; grid-row: 2;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-lt) 100%);
+      padding: 1.4rem; border-radius: 2px; color: var(--ivory); position: relative;
+    }
+    .hero-card-meta-label {
+      font-size: .55rem; font-weight: 700; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold-lt); margin-bottom: .6rem;
+    }
+    .hero-card-meta-text {
+      font-family: var(--serif); font-size: 1.15rem;
+      font-weight: 500; line-height: 1.25;
+    }
+    .hero-card-meta-text em { font-style: italic; color: var(--gold-lt); }
+    .hero-scroll {
+      position: absolute; left: 3rem; bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem; z-index: 3;
+    }
+    .hero-scroll-line { width: 50px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero-scroll p {
+      font-size: .55rem; letter-spacing: .35em;
+      text-transform: uppercase; color: var(--gold); opacity: .55;
+    }
+
+    /* SECTIONS */
+    section { position: relative; overflow: hidden; }
+    .section-inner { max-width: 1400px; margin: 0 auto; padding: 8rem 3rem; }
+    .mag-section-header {
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 4rem; align-items: end; margin-bottom: 5rem;
+      padding-bottom: 2rem; border-bottom: 1px solid var(--line);
+    }
+    .mag-section-num {
+      font-family: var(--serif); font-style: italic;
+      font-size: 6rem; font-weight: 500;
+      color: var(--gold-lt); line-height: .8; opacity: .9;
+    }
+    .mag-section-title h2 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 500; line-height: .95;
+      color: var(--ivory); letter-spacing: -.02em; margin-bottom: 1rem;
+    }
+    .mag-section-title h2 em { font-style: italic; color: var(--gold-lt); font-weight: 400; }
+    .mag-section-title .label { color: var(--gold); margin-bottom: 1rem; }
+    .mag-section-title .deck {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.15rem; color: var(--ivory-mid);
+      margin-top: .5rem; max-width: 50ch;
+    }
+
+    /* ABOUT */
+    #about { background: var(--ink-2); }
+    .about-wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; }
+    .about-lead {
+      font-family: var(--serif); font-size: 1.65rem; font-weight: 400;
+      line-height: 1.4; color: var(--ivory); margin-bottom: 2rem;
+      letter-spacing: -.005em;
+    }
+    .about-lead::first-letter {
+      font-family: var(--serif); font-style: italic;
+      font-size: 4.5rem; font-weight: 500; color: var(--gold-lt);
+      float: left; line-height: .85; margin: .35rem .75rem 0 0;
+    }
+    .about-body p {
+      font-size: 1rem; color: var(--ivory-dim);
+      line-height: 1.85; margin-bottom: 1.25rem;
+    }
+    .about-body p strong { color: var(--ivory); font-weight: 500; }
+    .about-pullquote {
+      grid-column: 1 / -1; max-width: 60ch; margin: 3rem auto 0;
+      text-align: center; padding: 2.5rem 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .about-pullquote p {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.8rem; font-weight: 400; color: var(--gold-lt); line-height: 1.4;
+    }
+    .about-pullquote .attr {
+      font-family: var(--sans); font-style: normal;
+      font-size: .65rem; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--ivory-low);
+      margin-top: 1.25rem; display: block;
+    }
+    .about-sidebar {
+      background: var(--ink-3); border: 1px solid var(--line);
+      padding: 2.5rem 2rem; border-radius: 2px;
+      position: sticky; top: 6rem; align-self: start;
+    }
+    .about-sidebar::before {
+      content: ''; display: block; width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--emerald-glow));
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-title {
+      font-family: var(--serif); font-size: 1.4rem; font-weight: 500;
+      color: var(--ivory); margin-bottom: 1.75rem;
+    }
+    .sidebar-block { margin-bottom: 1.5rem; }
+    .sidebar-block:last-child { margin-bottom: 0; }
+    .sidebar-block-label {
+      font-size: .58rem; font-weight: 700; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: .85rem; padding-bottom: .5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .tag-group { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .tag { display: inline-block; padding: .3rem .8rem; font-size: .65rem; font-weight: 500; border-radius: 1px; }
+    .tag-gold {
+      background: rgba(212, 175, 106, .07); color: var(--gold-lt);
+      border: 1px solid rgba(212, 175, 106, .2);
+    }
+    .tag-emerald {
+      background: rgba(45, 212, 165, .06); color: var(--emerald-glow);
+      border: 1px solid rgba(45, 212, 165, .18);
+    }
+    .lang-row {
+      display: flex; justify-content: space-between;
+      padding: .55rem 0; border-bottom: 1px solid var(--line);
+    }
+    .lang-row:last-child { border-bottom: none; }
+    .lang-name { font-size: .85rem; color: var(--ivory); }
+    .lang-level {
+      font-size: .6rem; font-weight: 600; letter-spacing: .18em;
+      color: var(--gold); text-transform: uppercase;
+    }
+
+    /* PROJETS */
+    #projets { background: var(--ink); }
+    .projects-edit { display: flex; flex-direction: column; gap: 0; }
+    .proj-row {
+      display: grid; grid-template-columns: 80px 1fr 1.3fr;
+      gap: 3rem; padding: 3rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start; transition: background .4s;
+    }
+    .proj-row:hover { background: rgba(212, 175, 106, .015); }
+    .proj-row:last-child { border-bottom: none; }
+    .proj-row.alt { grid-template-columns: 80px 1.3fr 1fr; }
+    .proj-row.alt .proj-meta-col { order: 3; }
+    .proj-row.alt .proj-content-col { order: 2; }
+    .proj-num {
+      font-family: var(--serif); font-style: italic;
+      font-size: 4rem; font-weight: 500;
+      color: var(--gold-lt); line-height: .85;
+    }
+    .proj-meta-col { padding-top: .75rem; }
+    .proj-cat {
+      display: inline-block; font-size: .58rem; font-weight: 600;
+      letter-spacing: .28em; text-transform: uppercase; color: var(--gold);
+      padding: .35rem .85rem; border: 1px solid var(--line-bright);
+      border-radius: 1px; margin-bottom: 1rem;
+      background: rgba(212, 175, 106, .04);
+    }
+    .proj-date {
+      font-family: var(--serif); font-style: italic;
+      font-size: .95rem; color: var(--ivory-mid); margin-bottom: 1rem;
+    }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.25rem; }
+    .proj-tag {
+      font-size: .65rem; font-weight: 500; color: var(--ivory-mid);
+      padding: .25rem .7rem; background: rgba(245, 241, 232, .04);
+      border: 1px solid var(--line); border-radius: 1px;
+    }
+    .proj-content-col { padding-top: .25rem; }
+    .proj-title {
+      font-family: var(--serif); font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 500; color: var(--ivory); line-height: 1.15;
+      margin-bottom: 1.25rem; letter-spacing: -.005em; transition: color .35s;
+    }
+    .proj-row:hover .proj-title { color: var(--gold-lt); }
+    .proj-title em { font-style: italic; color: var(--gold-lt); font-weight: 400; }
+    .proj-desc {
+      font-size: .95rem; color: var(--ivory-dim);
+      line-height: 1.8; font-weight: 300;
+    }
+    .proj-desc strong { color: var(--gold-lt); font-weight: 500; }
+
+    /* EXPÉRIENCE */
+    #experience { background: var(--ink-2); }
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-block {
+      display: grid; grid-template-columns: 220px 1fr;
+      gap: 4rem; padding: 3.5rem 0;
+      border-bottom: 1px solid var(--line); align-items: start;
+    }
+    .exp-block:last-child { border-bottom: none; }
+    .exp-meta { position: relative; padding-left: 1.5rem; }
+    .exp-meta::before {
+      content: ''; position: absolute; left: 0; top: .6rem;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 0 3px rgba(212, 175, 106, .2);
+    }
+    .exp-period {
+      font-size: .65rem; font-weight: 600; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--gold);
+      line-height: 1.4; margin-bottom: .5rem;
+    }
+    .exp-location {
+      font-family: var(--serif); font-style: italic;
+      font-size: .95rem; color: var(--ivory-mid);
+    }
+    .exp-content { padding-top: .25rem; }
+    .exp-role {
+      font-family: var(--serif); font-size: 1.85rem; font-weight: 500;
+      color: var(--ivory); line-height: 1.2;
+      margin-bottom: .35rem; letter-spacing: -.005em;
+    }
+    .exp-role em { font-style: italic; color: var(--gold-lt); }
+    .exp-company {
+      font-size: .8rem; font-weight: 500; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--emerald-glow); margin-bottom: 1.5rem;
+    }
+    .exp-points {
+      list-style: none; display: flex; flex-direction: column;
+      gap: .85rem; max-width: 70ch;
+    }
+    .exp-points li {
+      font-size: .92rem; color: var(--ivory-dim); line-height: 1.7;
+      padding-left: 1.5rem; position: relative; font-weight: 300;
+    }
+    .exp-points li::before {
+      content: '—'; position: absolute; left: 0;
+      color: var(--gold); font-weight: 400;
+    }
+
+    /* FORMATION */
+    #formation { background: var(--ink); }
+    .edu-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; border-top: 1px solid var(--line);
+    }
+    .edu-card {
+      padding: 3.5rem 3rem;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      position: relative; transition: background .4s;
+    }
+    .edu-card:nth-child(2n) { border-right: none; }
+    .edu-card:hover { background: rgba(212, 175, 106, .02); }
+    .edu-num {
+      font-family: var(--serif); font-style: italic;
+      font-size: 2.5rem; font-weight: 500;
+      color: var(--gold-lt); opacity: .5;
+      margin-bottom: 1.5rem; line-height: 1;
+    }
+    .edu-year {
+      font-size: .6rem; font-weight: 600; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+    }
+    .edu-degree {
+      font-family: var(--serif); font-size: 1.85rem; font-weight: 500;
+      color: var(--ivory); line-height: 1.2;
+      margin-bottom: .5rem; letter-spacing: -.005em;
+    }
+    .edu-school {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1rem; color: var(--emerald-glow); margin-bottom: 1.5rem;
+    }
+    .edu-desc {
+      font-size: .92rem; color: var(--ivory-dim);
+      line-height: 1.75; font-weight: 300; max-width: 50ch;
+    }
+
+    /* COMPÉTENCES */
+    #competences { background: var(--ink-2); }
+    .comp-grid-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; border-top: 1px solid var(--line);
+    }
+    .comp-col {
+      padding: 2.5rem 1.75rem;
+      border-right: 1px solid var(--line);
+      transition: background .4s;
+    }
+    .comp-col:last-child { border-right: none; }
+    .comp-col:hover { background: rgba(212, 175, 106, .02); }
+    .comp-col-num {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.6rem; font-weight: 500;
+      color: var(--gold-lt); opacity: .55;
+      margin-bottom: .75rem; line-height: 1;
+    }
+    .comp-col-title {
+      font-family: var(--serif); font-size: 1.3rem; font-weight: 500;
+      color: var(--ivory); margin-bottom: 1.25rem;
+      padding-bottom: .85rem; border-bottom: 1px solid var(--line);
+      letter-spacing: -.005em;
+    }
+    .comp-list { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .comp-list li {
+      font-size: .85rem; color: var(--ivory-dim); font-weight: 300;
+      line-height: 1.5; padding-left: 1rem; position: relative;
+    }
+    .comp-list li::before {
+      content: '·'; position: absolute; left: 0; top: -.1rem;
+      color: var(--emerald-glow); font-weight: 700; font-size: 1.3rem; line-height: 1;
+    }
+
+    /* INTÉRÊTS */
+    #intérêts { background: var(--ink); }
+    .interests-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .interest-cell {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--line); transition: background .4s;
+    }
+    .interest-cell:last-child { border-right: none; }
+    .interest-cell:hover { background: rgba(45, 212, 165, .03); }
+    .interest-marker {
+      font-family: var(--serif); font-style: italic;
+      font-size: 2rem; color: var(--gold-lt); margin-bottom: 1rem; line-height: 1;
+    }
+    .interest-title {
+      font-family: var(--serif); font-size: 1.4rem; font-weight: 500;
+      color: var(--ivory); margin-bottom: 1.25rem;
+    }
+    .interest-items { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .interest-items li {
+      font-size: .88rem; color: var(--ivory-dim);
+      font-weight: 300; line-height: 1.5;
+    }
+    .interest-items li::before { content: '— '; color: var(--emerald-glow); }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink-2);
+      border-top: 1px solid var(--line-bright);
+      position: relative; overflow: hidden;
+    }
+    footer::before {
+      content: 'fin'; position: absolute;
+      font-family: var(--serif); font-style: italic;
+      font-size: 28rem; font-weight: 400;
+      color: rgba(212, 175, 106, .025);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none; line-height: .85; letter-spacing: -.05em;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto; padding: 7rem 3rem;
+      text-align: center; position: relative; z-index: 1;
+    }
+    .footer-label {
+      font-size: .62rem; font-weight: 600; letter-spacing: .35em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .footer-title {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 500; color: var(--ivory);
+      line-height: .95; margin-bottom: 2rem; letter-spacing: -.02em;
+    }
+    .footer-title em { font-style: italic; color: var(--gold-lt); font-weight: 400; }
+    .footer-deck {
+      font-family: var(--serif); font-style: italic;
+      font-size: 1.25rem; color: var(--ivory-mid);
+      margin-bottom: 3.5rem; max-width: 50ch;
+      margin-left: auto; margin-right: auto; line-height: 1.5;
+    }
+    .contact-rule { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 3rem; }
+    .contact-row {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .9rem; color: var(--ivory-dim);
+      text-decoration: none; transition: color .3s; font-weight: 400;
+    }
+    .contact-item:hover { color: var(--gold-lt); }
+    .contact-item svg { width: 17px; height: 17px; opacity: .55; }
+    .social-row {
+      display: flex; justify-content: center; gap: 1rem;
+      margin-bottom: 4rem; flex-wrap: wrap;
+    }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: .55rem;
+      padding: .85rem 1.75rem;
+      border: 1px solid var(--line-bright); border-radius: 1px;
+      font-size: .65rem; font-weight: 600; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--ivory-dim);
+      text-decoration: none; transition: all .35s;
+    }
+    .social-btn:hover {
+      border-color: var(--gold); color: var(--gold-lt);
+      background: rgba(212, 175, 106, .04); transform: translateY(-2px);
+    }
+    .social-btn svg { width: 14px; height: 14px; }
+    .footer-copy {
+      font-size: .55rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--ivory-low); opacity: .5;
+    }
+    .footer-copy::before, .footer-copy::after {
+      content: '◆'; margin: 0 1rem; color: var(--gold); opacity: .5;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .hero-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-right { height: 500px; max-width: 500px; margin: 0 auto; width: 100%; }
+      .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .about-sidebar { position: static; }
+    }
+    @media (max-width: 800px) {
+      .mag-header-inner { grid-template-columns: 1fr; gap: .5rem; padding: 0 1.5rem; }
+      .mag-issue, .mag-nav { display: none; }
+      .mag-logo { text-align: center; }
+      .section-inner { padding: 5rem 1.5rem; }
+      .mag-section-header { grid-template-columns: 1fr; gap: 1rem; }
+      .mag-section-num { font-size: 4rem; }
+      .hero-wrap { padding: 6rem 1.5rem 3rem; }
+      .hero-title .l2 { padding-left: 1rem; }
+      .proj-row, .proj-row.alt { grid-template-columns: 1fr; gap: 1.5rem; }
+      .proj-row.alt .proj-meta-col, .proj-row.alt .proj-content-col { order: initial; }
+      .proj-num { font-size: 3rem; }
+      .exp-block { grid-template-columns: 1fr; gap: 1.5rem; }
+      .edu-grid, .interests-strip { grid-template-columns: 1fr; }
+      .edu-card, .interest-cell { border-right: none; }
+      .comp-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .comp-col:nth-child(2n) { border-right: none; }
+      .comp-col:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .hero-visual { grid-template-columns: 1fr; grid-template-rows: 300px auto auto; }
+      .hero-photo-main { grid-row: 1; grid-column: 1; min-height: 300px; }
+      .hero-card-stat { grid-row: 2; grid-column: 1; }
+      .hero-card-meta { grid-row: 3; grid-column: 1; }
+      .hero-scroll { display: none; }
+    }
+    @media (max-width: 500px) {
+      .comp-grid-4 { grid-template-columns: 1fr; }
+      .comp-col { border-right: none; border-bottom: 1px solid var(--line); }
+      .comp-col:last-child { border-bottom: none; }
+      .hero-byline { gap: 1rem; }
+      .hero-byline-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="mag-header">
+    <div class="mag-header-inner">
+      <div class="mag-issue">Édition №01 <span>2026</span></div>
+      <div class="mag-logo">ARSÈNE <em>MAMY</em></div>
+      <nav class="mag-nav">
+        <a href="#about">Profil</a>
+        <a href="#projets">Œuvres</a>
+        <a href="#experience">Parcours</a>
+        <a href="mailto:arsenemamy2004@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="noise">
+    <div class="hero-bg"></div>
+    <div class="hero-rule-top"></div>
+    <div class="hero-issue-num">01</div>
+    <div class="hero-rule-bot"></div>
+
+    <div class="hero-wrap">
+      <div class="hero-left">
+        <div class="hero-kicker">
+          <span class="hero-kicker-line"></span>
+          <span class="hero-kicker-text">Featured · Édition 2026</span>
+        </div>
+
+        <p class="hero-feature">— Le portrait du mois —</p>
+
+        <h1 class="hero-title">
+          <span class="l1">Arsène</span>
+          <span class="l2">Mamy.</span>
+        </h1>
+
+        <p class="hero-deck">
+          Étudiant en Master Ingénieur d'Affaires — à la croisée du commerce, du digital et de la data, animé par l'esprit de conquête.
+        </p>
+
+        <div class="hero-byline">
+          <div class="hero-byline-block">
+            <strong>Statut</strong>
+            Master Ingé. d'Affaires
+          </div>
+          <div class="hero-byline-sep"></div>
+          <div class="hero-byline-block">
+            <strong>Disponibilité</strong>
+            Alternance · 3j / 2j
+          </div>
+          <div class="hero-byline-sep"></div>
+          <div class="hero-byline-block">
+            <strong>Bureau</strong>
+            Orléans · Paris
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-visual">
+
+          <div class="hero-card-stat">
+            <div class="stat-mini-label">L'expérience</div>
+            <div class="stat-mini-num">2+ ans</div>
+            <div class="stat-mini-desc">d'expérience commerciale terrain et en e-commerce multi-canaux.</div>
+          </div>
+
+          <div class="hero-card-meta">
+            <div class="hero-card-meta-label">Mission</div>
+            <div class="hero-card-meta-text">
+              Conquérir, négocier, <em>construire des comptes</em>.
+            </div>
+          </div>
+
+          <div class="hero-photo-main">
+            <img src="photo_mamy.jpg" alt="Arsène Mamy"
+                 onerror="this.onerror=null; this.src='photo_mamy.png';" />
+            <span class="hero-photo-corner-br"></span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <p>Tournez la page</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <header class="mag-section-header reveal">
+        <div class="mag-section-num">№ 01</div>
+        <div class="mag-section-title">
+          <p class="label">Profil &amp; Compétences</p>
+          <h2>Le portrait <em>en grand format</em></h2>
+          <p class="deck">Un profil hybride entre terrain commercial, e-commerce entrepreneurial et rigueur analytique — au service du développement business.</p>
+        </div>
+      </header>
+
+      <div class="about-wrap">
+        <div class="reveal">
+          <p class="about-lead">
+            Étudiant en Master Ingénieur d'Affaires — Paris Panthéon-Assas / EFREI.
+          </p>
+          <div class="about-body">
+            <p>
+              Plus de <strong>2 ans d'expérience commerciale terrain</strong> et en <strong>e-commerce multi-canaux</strong> (LIDL, Castorama, activité indépendante depuis 2022). Création et développement de plusieurs activités de vente en ligne (dropshipping, revente, services), avec acquisition clients via Instagram, TikTok, Facebook et marketplaces.
+            </p>
+            <p>
+              Fort <strong>esprit de conquête</strong>, <strong>rigueur analytique</strong> (Excel, Python, CRM) et vraie culture du résultat. Recherche une alternance en <strong>Business Development</strong> ou développement commercial à partir de 2026 (3 jours entreprise / 2 jours école).
+            </p>
+          </div>
+        </div>
+
+        <aside class="about-sidebar reveal">
+          <h3 class="sidebar-title">L'arsenal</h3>
+
+          <div class="sidebar-block">
+            <div class="sidebar-block-label">Compétences métier</div>
+            <div class="tag-group">
+              <span class="tag tag-gold">Développement commercial</span>
+              <span class="tag tag-gold">Prospection B2B / B2C</span>
+              <span class="tag tag-gold">Négociation &amp; closing</span>
+              <span class="tag tag-gold">Gestion portefeuille</span>
+              <span class="tag tag-gold">E-commerce &amp; digital</span>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-block-label">Outils &amp; logiciels</div>
+            <div class="tag-group">
+              <span class="tag tag-emerald">Python</span>
+              <span class="tag tag-emerald">Excel</span>
+              <span class="tag tag-emerald">SQL</span>
+              <span class="tag tag-emerald">CRM Jupiter</span>
+              <span class="tag tag-emerald">Google Analytics</span>
+              <span class="tag tag-emerald">PowerPoint</span>
+            </div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="sidebar-block-label">Langues</div>
+            <div class="lang-row"><span class="lang-name">Français</span><span class="lang-level">Courant</span></div>
+            <div class="lang-row"><span class="lang-name">Anglais</span><span class="lang-level">Opérationnel</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="about-pullquote reveal">
+        <p>Conquérir, négocier, construire des comptes — avec la rigueur de la data et l'énergie du terrain.</p>
+        <span class="attr">— Manifeste personnel</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets">
+    <div class="section-inner">
+      <header class="mag-section-header reveal">
+        <div class="mag-section-num">№ 02</div>
+        <div class="mag-section-title">
+          <p class="label">Projets &amp; Réalisations</p>
+          <h2>Le portfolio, <em>page après page</em></h2>
+          <p class="deck">Des travaux qui racontent une trajectoire — entre développement commercial entrepreneurial et rigueur analytique.</p>
+        </div>
+      </header>
+
+      <div class="projects-edit">
+
+        <article class="proj-row reveal">
+          <div class="proj-num">01</div>
+          <div class="proj-meta-col">
+            <span class="proj-cat">E-commerce multi-canaux</span>
+            <p class="proj-date">Depuis 2022 · Activité indépendante</p>
+            <div class="proj-tags">
+              <span class="proj-tag">Instagram</span>
+              <span class="proj-tag">TikTok</span>
+              <span class="proj-tag">Facebook</span>
+              <span class="proj-tag">Marketplaces</span>
+            </div>
+          </div>
+          <div class="proj-content-col">
+            <h3 class="proj-title">Boutique E-commerce — <em>Gestion &amp; Croissance Multi-Canaux</em></h3>
+            <p class="proj-desc">
+              Lancement et gestion de boutiques en ligne (<strong>dropshipping, revente</strong>) avec acquisition organique et payante via les réseaux sociaux. Suivi analytique des performances (<strong>CA, marges, taux de conversion</strong>) et optimisation continue des offres. Gestion complète du cycle client : prospection, closing, SAV, fidélisation et gestion des litiges fournisseurs.
+            </p>
+          </div>
+        </article>
+
+        <article class="proj-row alt reveal">
+          <div class="proj-num">02</div>
+          <div class="proj-content-col">
+            <h3 class="proj-title">Analyse Commerciale &amp; <em>Reporting</em></h3>
+            <p class="proj-desc">
+              Production d'<strong>analyses chiffrées</strong> (régressions, bilans, ratios financiers) dans le cadre de la Licence Économie et Gestion. Utilisation de <strong>Python</strong> pour automatiser le traitement de données commerciales et produire des reportings visuels. Conception de présentations <strong>PowerPoint</strong> structurées pour restituer des analyses de performance à un public non technique.
+            </p>
+          </div>
+          <div class="proj-meta-col">
+            <span class="proj-cat">Data &amp; Reporting</span>
+            <p class="proj-date">Projet académique, 2024 — 2025</p>
+            <div class="proj-tags">
+              <span class="proj-tag">Excel</span>
+              <span class="proj-tag">Python · pandas</span>
+              <span class="proj-tag">PowerPoint</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCE -->
+  <section id="experience">
+    <div class="section-inner">
+      <header class="mag-section-header reveal">
+        <div class="mag-section-num">№ 03</div>
+        <div class="mag-section-title">
+          <p class="label">Expériences professionnelles</p>
+          <h2>Trois terrains, <em>une école de la vente</em></h2>
+          <p class="deck">De la grande distribution française au e-commerce multi-canaux entrepreneurial — un parcours qui forge le sens du résultat.</p>
+        </div>
+      </header>
+
+      <div class="exp-list">
+
+        <div class="exp-block reveal">
+          <div class="exp-meta">
+            <div class="exp-period">Août 2025 — Présent</div>
+            <div class="exp-location">Orléans, France</div>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Équipier Polyvalent — <em>Relation Client &amp; Satisfaction</em></h3>
+            <div class="exp-company">LIDL · Orléans</div>
+            <ul class="exp-points">
+              <li>Accueil de qualité et expérience client optimale en point de vente ; gestion des flux produits et disponibilité des articles en rayon.</li>
+              <li>Encaissement fiable et gestion des files d'attente en période de forte affluence.</li>
+              <li>Travail en équipe dans un environnement exigeant avec des objectifs quotidiens de performance.</li>
+              <li>Développement de la résilience et de l'adaptabilité face aux pics d'activité et aux situations imprévues.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-block reveal">
+          <div class="exp-meta">
+            <div class="exp-period">2025</div>
+            <div class="exp-location">Orléans, France</div>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Conseiller Vendeur — <em>Contact Client &amp; Développement des Ventes</em></h3>
+            <div class="exp-company">Castorama · Orléans</div>
+            <ul class="exp-points">
+              <li>Accueil, conseil et accompagnement personnalisé des clients en surface de vente ; identification des besoins et proposition de solutions adaptées (vente conseil).</li>
+              <li>Contribution à l'atteinte des objectifs de vente par rayon et fidélisation de la clientèle.</li>
+              <li>Gestion des réclamations et traitement des retours clients avec diplomatie et efficacité.</li>
+              <li>Argumentation commerciale et closing sur des produits techniques à forte valeur ajoutée.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-block reveal">
+          <div class="exp-meta">
+            <div class="exp-period">Depuis 2022</div>
+            <div class="exp-location">Activité indépendante, France</div>
+          </div>
+          <div class="exp-content">
+            <h3 class="exp-role">Entrepreneur E-commerce — <em>Développement Commercial Multi-Canaux</em></h3>
+            <div class="exp-company">Activité indépendante</div>
+            <ul class="exp-points">
+              <li>Création et développement de plusieurs activités de vente en ligne (dropshipping, revente, services) ; prospection et acquisition clients via Instagram, TikTok, Facebook et marketplaces.</li>
+              <li>Gestion de la relation client de A à Z : prise de commande, suivi, SAV et fidélisation.</li>
+              <li>Pilotage des performances commerciales : suivi du CA, des marges et optimisation des offres selon les résultats.</li>
+              <li>Négociation avec les fournisseurs et gestion logistique des expéditions.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATION -->
+  <section id="formation">
+    <div class="section-inner">
+      <header class="mag-section-header reveal">
+        <div class="mag-section-num">№ 04</div>
+        <div class="mag-section-title">
+          <p class="label">Formation</p>
+          <h2>Le parcours <em>académique</em></h2>
+          <p class="deck">Deux établissements, deux approches complémentaires — l'analyse économique en socle, l'ingénierie d'affaires en spécialisation.</p>
+        </div>
+      </header>
+
+      <div class="edu-grid">
+
+        <article class="edu-card reveal">
+          <div class="edu-num">i.</div>
+          <div class="edu-year">2026 · Prévu</div>
+          <h3 class="edu-degree">Master Ingénieur d'Affaires (Tech)</h3>
+          <p class="edu-school">Paris Panthéon-Assas / EFREI</p>
+          <p class="edu-desc">
+            Ingénierie commerciale · Négociation B2B complexe · Stratégie grands comptes · CRM · Marketing stratégique · Business intelligence · Conduite du changement.
+          </p>
+        </article>
+
+        <article class="edu-card reveal">
+          <div class="edu-num">ii.</div>
+          <div class="edu-year">Depuis 2023</div>
+          <h3 class="edu-degree">Licence 3 Économie et Gestion</h3>
+          <p class="edu-school">Université d'Orléans</p>
+          <p class="edu-desc">
+            Analyse statistique et financière (régressions, bilans, ratios) · Excel et Python pour analyses chiffrées.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences">
+    <div class="section-inner">
+      <header class="mag-section-header reveal">
+        <div class="mag-section-num">№ 05</div>
+        <div class="mag-section-title">
+          <p class="label">Compétences</p>
+          <h2>L'inventaire <em>du studio</em></h2>
+          <p class="deck">Quatre familles de savoir-faire qui dessinent un profil hybride business developer / data.</p>
+        </div>
+      </header>
+
+      <div class="comp-grid-4">
+
+        <div class="comp-col reveal">
+          <div class="comp-col-num">i.</div>
+          <h3 class="comp-col-title">Compétences métier</h3>
+          <ul class="comp-list">
+            <li>Développement commercial</li>
+            <li>Prospection B2B / B2C</li>
+            <li>Négociation &amp; closing</li>
+            <li>Gestion portefeuille clients</li>
+            <li>E-commerce &amp; digital</li>
+          </ul>
+        </div>
+
+        <div class="comp-col reveal">
+          <div class="comp-col-num">ii.</div>
+          <h3 class="comp-col-title">Soft skills</h3>
+          <ul class="comp-list">
+            <li>Résilience &amp; autonomie</li>
+            <li>Esprit de compétition</li>
+            <li>Communication</li>
+            <li>Force de proposition</li>
+            <li>Sens du service client</li>
+          </ul>
+        </div>
+
+        <div class="comp-col reveal">
+          <div class="comp-col-num">iii.</div>
+          <h3 class="comp-col-title">Outils &amp; logiciels</h3>
+          <ul class="comp-list">
+            <li>Python, Excel, SQL</li>
+            <li>CRM (Jupiter)</li>
+            <li>Google Analytics, KPI</li>
+            <li>PowerPoint, Pack Office</li>
+            <li>Réseaux sociaux &amp; ads</li>
+          </ul>
+        </div>
+
+        <div class="comp-col reveal">
+          <div class="comp-col-num">iv.</div>
+          <h3 class="comp-col-title">Langues</h3>
+          <ul class="comp-list">
+            <li>Français — Courant</li>
+            <li>Anglais — Opérationnel</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTÉRÊTS -->
+  <section id="intérêts">
+    <div class="section-inner">
+      <header class="mag-section-header reveal">
+        <div class="mag-section-num">№ 06</div>
+        <div class="mag-section-title">
+          <p class="label">Centres d'intérêt</p>
+          <h2>Hors <em>du bureau</em></h2>
+        </div>
+      </header>
+
+      <div class="interests-strip">
+        <div class="interest-cell reveal">
+          <div class="interest-marker">◆</div>
+          <h3 class="interest-title">Sport</h3>
+          <ul class="interest-items">
+            <li>Musculation</li>
+            <li>Discipline &amp; régularité</li>
+          </ul>
+        </div>
+        <div class="interest-cell reveal">
+          <div class="interest-marker">✦</div>
+          <h3 class="interest-title">Business</h3>
+          <ul class="interest-items">
+            <li>Podcasts business</li>
+            <li>Stratégies commerciales</li>
+            <li>Études de cas SaaS &amp; D2C</li>
+          </ul>
+        </div>
+        <div class="interest-cell reveal">
+          <div class="interest-marker">❋</div>
+          <h3 class="interest-title">Développement personnel</h3>
+          <ul class="interest-items">
+            <li>Lectures &amp; veille</li>
+            <li>Productivité &amp; mindset</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner reveal">
+      <p class="footer-label">Dernière page</p>
+      <h2 class="footer-title">Une alternance,<br><em>un portefeuille</em><br>à construire.</h2>
+      <p class="footer-deck">
+        Disponible pour une alternance en Business Development à partir de 2026 — 3 jours entreprise / 2 jours école.
+      </p>
+
+      <div class="contact-rule"></div>
+
+      <div class="contact-row">
+        <a href="mailto:arsenemamy2004@gmail.com" class="contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          arsenemamy2004@gmail.com
+        </a>
+        <a href="tel:+33757171296" class="contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          07 57 17 12 96
+        </a>
+        <span class="contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Orléans · Paris
+        </span>
+      </div>
+
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/ouo-arsene" target="_blank" rel="noopener" class="social-btn">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:arsenemamy2004@gmail.com" class="social-btn">
+          <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Écrire
+        </a>
+      </div>
+
+      <p class="footer-copy">© 2026 Arsène Mamy — Édition №01 · Business Developer</p>
+    </div>
+  </footer>
+
+  <script>
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .1 });
+    els.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
